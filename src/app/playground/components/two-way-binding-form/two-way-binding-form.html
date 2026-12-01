@@ -9,7 +9,8 @@
       <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
       Nome do Pet
     </label>
-    <input type="text" name="petName" class="form-input" placeholder="Como ele se chama?" />
+    <input type="text" name="petName" class="form-input" placeholder="Como ele se chama?" 
+    [ngModel]="'nomeDoCachorro'" (ngModelChange)="onInputChange($event)"/>
   </div>
 
   <!-- Input #2 -->
@@ -18,8 +19,11 @@
       <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
       Raça do Pet
     </label>
-    <input type="text" name="petRace" class="form-input" placeholder="Qual é a raça dele?" />
+    <input type="text" 
+    name="petRace" 
+    class="form-input" 
+    placeholder="Qual é a raça dele?" [(ngModel)]="racaDoCachorro"/>
   </div>
 
-  <button type="submit" class="btn-primary cursor-pointer">Enviar</button>
+  <button type="submit" class="btn-primary cursor-pointer" (click)="update()">Enviar</button>
 </form>

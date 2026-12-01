@@ -23,12 +23,24 @@
     @apply border-sage ring-4 ring-sage/10 bg-white;
   }
 
+  /* Estilo base do radio button */
+  .form-radio {
+    @apply w-4 h-4 accent-sage border-2 border-stone-300 rounded-full cursor-pointer;
+  }
+
+  .form-radio:focus {
+    @apply ring-sage ring-2;
+  }
+
   /* Estados Automáticos do Angular (TDF) */
 
   /* 1. Inválido e já interagido: Borda vermelha pastel */
   input.ng-invalid.ng-touched,
   select.ng-invalid.ng-touched,
-  textarea.ng-invalid.ng-touched {
+  textarea.ng-invalid.ng-touched, 
+  form.ng-submitted input.ng-invalid,
+  form.ng-submitted select.ng-invalid,
+  form.ng-submitted textarea.ng-invalid {
     @apply border-red-200 bg-red-50/30 focus:border-red-300 focus:ring-red-100;
   }
 
@@ -38,10 +50,15 @@
     @apply border-sage/40;
   }
 
-  /* Estilo para Radio Buttons (Dando cor ao círculo) */
-  input[type='radio'] {
-    @apply w-4 h-4 text-sage border-stone-300 focus:ring-sage focus:ring-2;
-  }
+  /*3. Inválido para radio buttons: Borda vermelha e remoção do fundo pastel*/
+  input[type='radio'].ng-invalid.ng-touched,
+  form.ng-submitted input[type='radio'].ng-invalid {
+    @apply appearance-none w-4 h-4 border-2 border-terracotta bg-white outline-none ring-2 
+    ring-terracotta/20 transition-all;
+  } 
+
+  
+  
 
   .btn-primary {
     @apply bg-sage hover:bg-sage-dark text-white font-bold 
